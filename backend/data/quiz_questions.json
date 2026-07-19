@@ -1,0 +1,66 @@
+[
+  {
+    "category": "Linux",
+    "question": "Which command is used to change file ownership in Linux?",
+    "options": ["chmod", "chown", "chgrp", "usermod"],
+    "answer_index": 1,
+    "explanation": "`chown` (change owner) is used to change the user and/or group ownership of a file. `chmod` changes permissions, `chgrp` only changes group ownership, and `usermod` modifies a user's system account configuration."
+  },
+  {
+    "category": "Linux",
+    "question": "What does a permission notation of 755 represent?",
+    "options": [
+      "Read, write, execute for owner; read and execute for group and others",
+      "Read, write, execute for everyone",
+      "Read and write for owner; read-only for others",
+      "No permissions for anyone except root"
+    ],
+    "answer_index": 0,
+    "explanation": "755 translates to: Owner = 7 (Read+Write+Execute = 4+2+1), Group = 5 (Read+Execute = 4+1), Others = 5 (Read+Execute = 4+1)."
+  },
+  {
+    "category": "Git",
+    "question": "Which Git command lets you apply a specific commit from one branch to another?",
+    "options": ["git merge", "git rebase", "git cherry-pick", "git checkout"],
+    "answer_index": 2,
+    "explanation": "`git cherry-pick <commit-hash>` is used to copy an existing commit from another branch and apply it as a new commit on the current active branch."
+  },
+  {
+    "category": "Docker",
+    "question": "What is the purpose of the EXPOSE command in a Dockerfile?",
+    "options": [
+      "It publishes the port to the host machine automatically",
+      "It acts as documentation indicating which ports the container intends to listen on",
+      "It opens all ports on the host system",
+      "It connects the container to a virtual private cloud (VPC)"
+    ],
+    "answer_index": 1,
+    "explanation": "`EXPOSE` does not actually publish ports. It functions as documentation between the image developer and container runner. To publish ports, use the `-p` or `-P` flag when running `docker run`."
+  },
+  {
+    "category": "Kubernetes",
+    "question": "Which Kubernetes resource is responsible for scaling and ensuring a specified number of Pod replicas are running?",
+    "options": ["Service", "Namespace", "Ingress", "ReplicaSet"],
+    "answer_index": 3,
+    "explanation": "A ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time, scaling them up or down to match the desired count."
+  },
+  {
+    "category": "Terraform",
+    "question": "Which command initializes a working directory containing Terraform configuration files?",
+    "options": ["terraform plan", "terraform init", "terraform apply", "terraform validate"],
+    "answer_index": 1,
+    "explanation": "`terraform init` is the first command that must be run to download the provider plugins, configure the backend state storage, and prepare the directory."
+  },
+  {
+    "category": "Monitoring",
+    "question": "What is Prometheus primarily designed for?",
+    "options": [
+      "Log aggregation and text indexing",
+      "Continuous Integration and delivery orchestration",
+      "Time-series metrics collection and alerting via a pull model",
+      "Distributed tracing and performance profiling"
+    ],
+    "answer_index": 2,
+    "explanation": "Prometheus is a monitoring system that collects metrics as time-series data using a pull-based HTTP mechanism, and evaluates alerting rules."
+  }
+]

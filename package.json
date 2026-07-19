@@ -1,0 +1,14 @@
+{
+  "name": "devopsverse-root",
+  "version": "1.0.0",
+  "description": "DevOpsVerse - AI-Powered Interactive DevOps Learning Platform",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && pip install -r backend/requirements.txt",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "python -m uvicorn backend.main:app --reload --port 8000",
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

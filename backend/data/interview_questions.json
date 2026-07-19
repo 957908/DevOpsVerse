@@ -1,0 +1,57 @@
+[
+  {
+    "category": "Linux",
+    "question": "What is the difference between hard links and soft links?",
+    "answer": "A Hard Link directly points to the physical inode of a file, sharing the same inode number. It cannot span filesystems and cannot link directories. If the original file is deleted, the hard link still works. A Soft Link (Symbolic Link) points to the file path (like a shortcut). It has a different inode, can span multiple filesystems, can link directories, and becomes a broken/dangling link if the original file is deleted."
+  },
+  {
+    "category": "Linux",
+    "question": "How do you check memory usage and disk usage in Linux?",
+    "answer": "To check memory usage, use `free -h` (displays total, used, free, buffered, and cached memory in human-readable format) or `top`/`htop` for real-time monitoring. To check disk space usage, use `df -h` (disk filesystem usage) and `du -sh <dir>` (disk usage of a specific directory and its subfolders)."
+  },
+  {
+    "category": "Git",
+    "question": "What is the difference between Git Fetch and Git Pull?",
+    "answer": "Git Fetch downloads commits, files, and refs from a remote repository into your local repository's tracking branch without merging them. It is safe and does not modify your working directory. Git Pull is a combination of two operations: `git fetch` followed immediately by `git merge` to merge the changes into your current active local branch."
+  },
+  {
+    "category": "Git",
+    "question": "How do you resolve a merge conflict in Git?",
+    "answer": "1. Run `git status` to find the conflicted files.\n2. Open the conflicted files in an editor and search for merge markers: `<<<<<<<`, `=======`, and `>>>>>>>`.\n3. Decide which changes to keep, clean up the markers, and save the files.\n4. Stage the files: `git add <file>`.\n5. Commit the merge: `git commit -m \"Resolved merge conflict\"`."
+  },
+  {
+    "category": "Docker",
+    "question": "What is the difference between a Container and an Image?",
+    "answer": "An Image is a read-only template with instructions for creating a Docker container. It contains the application code, runtime libraries, dependencies, and environment configurations. A Container is a runnable instance of an image. It is writeable (adds a read-write layer on top of the read-only image layers) and runs as an isolated process on the host operating system."
+  },
+  {
+    "category": "Docker",
+    "question": "What is the difference between COPY and ADD in a Dockerfile?",
+    "answer": "Both copy local files into a container. However, COPY is preferred because it is explicit and only copies local files. ADD is more powerful: it supports pulling files from remote URLs and can automatically extract local compressed archives (like `.tar.gz`, `.zip`) directly into the container's filesystem."
+  },
+  {
+    "category": "Kubernetes",
+    "question": "What is a Pod, and what is its relation to a Container?",
+    "answer": "A Pod is the smallest deployable unit in Kubernetes. It represents a single instance of a running process. A Pod can contain one or more containers (tightly coupled) that share the same network namespace (localhost), IP address, port space, and storage volumes."
+  },
+  {
+    "category": "Kubernetes",
+    "question": "How does Kubernetes handle self-healing?",
+    "answer": "Kubernetes handles self-healing using Controllers (like ReplicaSet, Deployment, DaemonSet, StatefulSet) and probes:\n1. **Liveness Probes**: Check if a container is alive. If it fails, K8s restarts it.\n2. **Readiness Probes**: Check if a container is ready to accept traffic. If it fails, it's removed from service endpoints.\n3. **ReplicaSet Monitoring**: If a node crashes or a Pod terminates unexpectedly, the ReplicaSet controller detects that the current pod count is less than the desired count and schedules a replacement pod onto a healthy node."
+  },
+  {
+    "category": "CI/CD",
+    "question": "What is GitOps, and how does it relate to CI/CD?",
+    "answer": "GitOps is an operational framework that takes DevOps best practices used for application development (version control, collaboration, compliance, CI/CD) and applies them to infrastructure automation. In GitOps, Git is the single source of truth for your desired state. Tools like ArgoCD or Flux poll Git, compare it with the actual state in Kubernetes, and automatically reconcile/apply changes without manual intervention."
+  },
+  {
+    "category": "Terraform",
+    "question": "What is Terraform State, and why is it important?",
+    "answer": "Terraform State (`terraform.tfstate`) is a file that acts as a database mapping your configuration files to actual resources provisioned in the cloud. It keeps track of metadata, resource IDs, and dependencies. It is important because it allows Terraform to determine which changes to apply, detect drift between config and reality, and lock the state (when remote backend is used) to prevent concurrent executions from corrupting the resources."
+  },
+  {
+    "category": "DevOps Scenarios",
+    "question": "A production web application is suddenly showing 502 Bad Gateway. How do you troubleshoot this?",
+    "answer": "1. **Check Load Balancer / Reverse Proxy logs**: Review Nginx/AWS ALB logs to see where traffic is failing (e.g. timeout to upstream application).\n2. **Check Backend Application Status**: Verify if the backend service (Node, Python, Java) is running: `systemctl status` or `docker ps`.\n3. **Inspect Application Logs**: Review stderr/stdout: `journalctl -u app` or `docker logs <container_id>` for uncaught exceptions, out of memory (OOM), or DB connection errors.\n4. **Check Database Connectivity**: Verify if database server is reachable, has enough storage, or has reached connection limits.\n5. **Check Resource utilization**: Run `top`, `free -m`, `df -h` on the backend host to verify if CPU/Memory limits are exhausted."
+  }
+]

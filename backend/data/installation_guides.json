@@ -1,0 +1,124 @@
+{
+  "docker": {
+    "name": "Docker",
+    "description": "Standard containerization platform to run applications in isolated container environments.",
+    "platforms": {
+      "ubuntu": {
+        "prerequisites": "Ubuntu 20.04+ or 22.04+, Sudo privileges, CPU virtualization enabled.",
+        "commands": [
+          "# Update package lists\nsudo apt-get update",
+          "# Install certificates and curl\nsudo apt-get install -y ca-certificates curl gnupg lsb-release",
+          "# Add Docker's official GPG key\nsudo mkdir -m 0755 -p /etc/apt/keyrings\ncurl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg",
+          "# Set up the repository\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable\" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null",
+          "# Install Docker Engine\nsudo apt-get update\nsudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin",
+          "# Post-install: Allow running without sudo\nsudo usermod -aG docker $USER\nnewgrp docker"
+        ],
+        "verification": "docker --version && docker run hello-world",
+        "errors": [
+          {
+            "problem": "Cannot connect to the Docker daemon. Is the docker daemon running?",
+            "solution": "Start the service: `sudo systemctl start docker`. If running on WSL, verify Docker Desktop is running with WSL integration enabled, or start dockerd with `sudo service docker start`."
+          },
+          {
+            "problem": "Permission denied while trying to connect to the Docker daemon socket.",
+            "solution": "Add your user to the docker group: `sudo usermod -aG docker $USER` and log out then log back in, or run `newgrp docker` in your terminal."
+          }
+        ],
+        "uninstall": "sudo apt-get purge -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\nsudo rm -rf /var/lib/docker\nsudo rm -rf /var/lib/containerd",
+        "upgrade": "sudo apt-get update && sudo apt-get --only-upgrade install -y docker-ce docker-ce-cli containerd.io"
+      },
+      "windows": {
+        "prerequisites": "Windows 10/11 64-bit: Pro, Enterprise, or Education (Build 19041+) or Home (Build 19040+), WSL 2 enabled.",
+        "commands": [
+          "# Download Docker Desktop Installer from browser or CLI:\nwinget install Docker.DockerDesktop",
+          "# Restart your computer after installation.\n# Enable WSL 2 backend in Docker Desktop Settings under General."
+        ],
+        "verification": "docker --version",
+        "errors": [
+          {
+            "problem": "WSL 2 installation is incomplete.",
+            "solution": "Update the WSL kernel by running `wsl --update` in PowerShell, then restart Docker Desktop."
+          }
+        ],
+        "uninstall": "Uninstall via Settings > Apps > Installed apps > Docker Desktop, or run `winget uninstall Docker.DockerDesktop`",
+        "upgrade": "Docker Desktop will prompt automatically, or download the latest installer to run an update overlay."
+      }
+    }
+  },
+  "kubernetes": {
+    "name": "Kubernetes (kubectl + Minikube)",
+    "description": "Container orchestration system for automating application deployment, scaling, and management.",
+    "platforms": {
+      "ubuntu": {
+        "prerequisites": "2 CPUs or more, 2GB of free memory, 20GB of free disk space, Internet connection, Docker/VM installed.",
+        "commands": [
+          "# Download and install kubectl\ncurl -LO \"https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl\"\nsudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl",
+          "# Download Minikube binary\ncurl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64\nsudo install minikube-linux-amd64 /usr/local/bin/minikube",
+          "# Start Minikube cluster using Docker driver\nminikube start --driver=docker"
+        ],
+        "verification": "kubectl cluster-info && minikube status",
+        "errors": [
+          {
+            "problem": "Minikube fails to start with docker driver: 'docker' returned exit code 1",
+            "solution": "Ensure your user belongs to the 'docker' group: `groups` should list docker. If not, run `sudo usermod -aG docker $USER && newgrp docker`."
+          }
+        ],
+        "uninstall": "minikube delete\nsudo rm /usr/local/bin/minikube\nsudo rm /usr/local/bin/kubectl\nrm -rf ~/.minikube ~/.kube",
+        "upgrade": "Download latest binaries and replace `/usr/local/bin/minikube` and `/usr/local/bin/kubectl`."
+      }
+    }
+  },
+  "terraform": {
+    "name": "Terraform",
+    "description": "HashiCorp infrastructure-as-code tool to define and provision cloud infrastructure using declarative configuration files.",
+    "platforms": {
+      "ubuntu": {
+        "prerequisites": "Ubuntu 18.04+, Internet connection, Sudo privileges.",
+        "commands": [
+          "# Ensure packages are up to date and install gnupg\nsudo apt-get update && sudo apt-get install -y gnupg software-properties-common",
+          "# Add HashiCorp GPG key\nwget -O- https://apt.releases.hashicorp.com/gpg | gpg --dearmor | sudo tee /usr/share/keyrings/hashicorp-archive-keyring.gpg > /dev/null",
+          "# Add HashiCorp Repository\necho \"deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main\" | sudo tee /etc/apt/sources.list.d/hashicorp.list",
+          "# Install Terraform\nsudo apt-get update && sudo apt-get install -y terraform"
+        ],
+        "verification": "terraform --version",
+        "errors": [
+          {
+            "problem": "GPG signature verification failed.",
+            "solution": "Ensure curl and wget are installed, and retry adding the GPG key. Verify the date/time of your server is correct: `date`."
+          }
+        ],
+        "uninstall": "sudo apt-get remove --purge terraform\nsudo rm /etc/apt/sources.list.d/hashicorp.list",
+        "upgrade": "sudo apt-get update && sudo apt-get install --only-upgrade terraform"
+      }
+    }
+  },
+  "jenkins": {
+    "name": "Jenkins",
+    "description": "Leading open-source automation server providing build, test, and deploy pipelines.",
+    "platforms": {
+      "ubuntu": {
+        "prerequisites": "Java Development Kit (JDK 17 or JDK 21), 2GB RAM minimum, sudo privileges.",
+        "commands": [
+          "# Install OpenJDK 17\nsudo apt-get update\nsudo apt-get install -y openjdk-17-jre",
+          "# Add Jenkins repository key\nsudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key",
+          "# Add Jenkins repository source\necho \"deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/\" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null",
+          "# Install Jenkins\nsudo apt-get update\nsudo apt-get install -y jenkins",
+          "# Enable and start service\nsudo systemctl enable jenkins\nsudo systemctl start jenkins"
+        ],
+        "verification": "sudo systemctl status jenkins && curl -I http://localhost:8080",
+        "errors": [
+          {
+            "problem": "Jenkins fails to start: Unit jenkins.service entered failed state.",
+            "solution": "Verify the Java installation path. Check logs with `journalctl -u jenkins` to find the exact startup error."
+          },
+          {
+            "problem": "Port 8080 already in use.",
+            "solution": "Change Jenkins default port. Edit `/lib/systemd/system/jenkins.service` and modify `Environment=\"JENKINS_PORT=8080\"` to a free port like `8085`, then run `sudo systemctl daemon-reload && sudo systemctl restart jenkins`."
+          }
+        ],
+        "uninstall": "sudo apt-get remove --purge jenkins\nsudo rm -rf /var/lib/jenkins /etc/jenkins",
+        "upgrade": "sudo apt-get update && sudo apt-get install --only-upgrade jenkins && sudo systemctl restart jenkins"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+devopsverse.db
+dist/
+build/
+*.log
+.system_generated/
+.DS_Store
+.idea/
+.vscode/
